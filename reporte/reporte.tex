@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{float}
+
+\geometry{margin=2.5cm}
+
+\title{Análisis empírico de algoritmos de ordenamiento}
+\author{Kevin Santiago Pachacama Vallejo}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Introducción}
+
+En este trabajo se pretende analizar el comportamiento real de varios algoritmos de ordenamiento utilizados clasicamente. 
+El objetivo es comparar la complejidad teórica con resultados experimentales generados y entender qué ocurre durante cada ejecución.
+
+\section{Metodología}
+
+Para esto se utilizaron los siguientes algoritmos:
+
+\begin{itemize}
+\item Bubble Sort
+\item Insertion Sort
+\item Merge Sort
+\item Quicksort (pivote fijo)
+\item Quicksort (pivote aleatorio)
+\end{itemize}
+
+Y se probaron con estos distintos tipos de entrada:
+
+\begin{itemize}
+\item Aleatoria
+\item Ordenada
+\item Inversa
+\item Casi ordenada
+\end{itemize}
+
+Se midoi:
+
+\begin{itemize}
+\item Tiempo de ejecución
+\item Comparaciones
+\item Iteraciones
+\item Recursión
+\item Entropía de ejecución
+\end{itemize}
+
+\section{Resultados}
+
+\subsection{Tiempo de ejecución}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{../results/plots/time_random.png}
+\caption{Tiempo de ejecución de datos aleatorios}
+\end{figure}
+
+Se observa que los algoritmos cuadráticos crecen mucho más rápido.
+
+\subsection{Recursión}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{../results/plots/max_recursion_depth_sorted.png}
+\caption{Profundidad de recursión de los ordenados}
+\end{figure}
+
+Se puede observar queQuicksort con pivote fijo presenta crecimiento extremo en profundidad, lo que explica el fallo observado.
+
+\subsection{Comparaciones}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{../results/plots/comparisons_random.png}
+\caption{Comparaciones entre las aleatorias}
+\end{figure}
+
+Los algoritmos cuadráticos hacen muchas más comparaciones.
+
+\subsection{Entropía}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{../results/plots/entropy_random.png}
+\caption{Entropía de ejecución entre las aleatorias}
+\end{figure}
+
+Se observa que algoritmos más balanceados presentan mayor entropía.
+
+\section{Conclusiones}
+
+\begin{itemize}
+\item El como se comporta internamente del algoritmo es clave para sus tiempos de ejecución y su entropía
+\item Quicksort depende fuertemente del pivote, un pivote fijo causa error en entradas ordenadas
+\item La entropía permite detectar degradación en la ejecución
+\end{itemize}
+
+En particular, quicksort con pivote fijo puede fallar en entradas ordenadas debido a profundidad de recursión excesiva.
+
+\end{document}
